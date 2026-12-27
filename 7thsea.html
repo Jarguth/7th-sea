@@ -29,7 +29,27 @@
           value="&amp;{template:siodmemorze} {{name=@{character_name}}} {{title=Szybki Rzut}} {{pool=@{quick_r}k@{quick_k}}} {{result=[[ [[@{quick_r}]]@{quick_expl}kh[[@{quick_k}]] ]]}}">Rzuć</button>
       </div>
     </div>
-
+<!-- PUNKTY DRAMY (0–10) -->
+    <div class="sheet-drama-bar">
+      <span class="sheet-drama-label">Punkty Dramy:</span>
+      <div class="sheet-dots sheet-dots-drama">
+        <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_pkt_dramy" value="0" title="0 (wyzeruj)" /><span></span>
+        <input type="radio" class="sheet-dot sheet-dot-drama" name="attr_pkt_dramy" value="1" title="1 Punkt Dramy" /><span></span>
+        <input type="radio" class="sheet-dot sheet-dot-drama" name="attr_pkt_dramy" value="2" checked title="2 Punkty Dramy" /><span></span>
+        <input type="radio" class="sheet-dot sheet-dot-drama" name="attr_pkt_dramy" value="3" title="3 Punkty Dramy" /><span></span>
+        <input type="radio" class="sheet-dot sheet-dot-drama" name="attr_pkt_dramy" value="4" title="4 Punkty Dramy" /><span></span>
+        <input type="radio" class="sheet-dot sheet-dot-drama" name="attr_pkt_dramy" value="5" title="5 Punktów Dramy" /><span></span>
+        <input type="radio" class="sheet-dot sheet-dot-drama" name="attr_pkt_dramy" value="6" title="6 Punktów Dramy" /><span></span>
+        <input type="radio" class="sheet-dot sheet-dot-drama" name="attr_pkt_dramy" value="7" title="7 Punktów Dramy" /><span></span>
+        <input type="radio" class="sheet-dot sheet-dot-drama" name="attr_pkt_dramy" value="8" title="8 Punktów Dramy" /><span></span>
+        <input type="radio" class="sheet-dot sheet-dot-drama" name="attr_pkt_dramy" value="9" title="9 Punktów Dramy" /><span></span>
+        <input type="radio" class="sheet-dot sheet-dot-drama" name="attr_pkt_dramy" value="10" title="10 Punktów Dramy" /><span></span>
+      </div>
+      <div class="sheet-drama-actions">
+        <button type="action" name="act_dramarzut" class="sheet-roll-btn sheet-drama-btn" title="Wydaj 1 Punkt Dramy i dorzuć eksplodującą 1k10!!">+1k10!! (-1 PD)</button>
+        <button type="action" name="act_dramafabula" class="sheet-roll-btn sheet-drama-btn sheet-drama-btn-alt" title="Wydaj 1 Punkt Dramy na efekt fabularny lub zdolność (bez rzutu)">Efekt (-1 PD)</button>
+      </div>
+    </div>
     <div class="sheet-tabs-nav">
       <button type="action" name="act_glowna" class="sheet-tab-btn sheet-tab-btn-glowna">1. Postać i Walka</button>
       <button type="action" name="act_umiejetnosci" class="sheet-tab-btn sheet-tab-btn-umiejetnosci">2. Umiejętności</button>
@@ -1185,5 +1205,60 @@
       okaleczony: rezon,
       nieprzytomny: rezon * 2
     });
+  });
+     // 7. System Punktów Dramy (wydanie na +1k10!! lub efekt fabularny)
+  function spendDramaPoint(rollDie) {
+    getAttrs(["character_name", "pkt_dramy"], function(v) {
+      const parsed = parseInt(v.pkt_dramy, 10);
+      const current = isNaN(parsed) ? 2 : parsed;
+      const charName = safeTemplateText(v.character_name);
+
+      if (current <= 0) {
+        const emptyRoll =
+          "&{template:siodmemorze}" +
+          " {{name=" + charName + "}}" +
+          " {{title=Brak Punktów Dramy!}}" +
+          " {{cresult=[[0]]}}" +
+          " {{rule=Masz obecnie 0 PD – zaznacz kostki w nagłówku karty, aby móc je wydać.}}";
+        startRoll(emptyRoll, function(res) {
+          finishRoll(res.rollId, { cresult: "0 PD" });
+        });
+        return;
+      }
+
+      const next = current - 1;
+      setAttrs({ pkt_dramy: String(next) });
+
+      if (rollDie) {
+        const dramaRoll =
+          "&{template:siodmemorze}" +
+          " {{name=" + charName + "}}" +
+          " {{title=Punkt Dramy: Dodatkowa Kość}}" +
+          " {{pool=1k1 (Eksplodująca k10!!)}}" +
+          " {{result=[[1d10!!]]}}" +
+          " {{rule=Wydano 1 PD • Pozostało Punktów Dramy: " + next + " / 10}}";
+        startRoll(dramaRoll, function(res) {
+          finishRoll(res.rollId, {});
+        });
+      } else {
+        const effectRoll =
+          "&{template:siodmemorze}" +
+          " {{name=" + charName + "}}" +
+          " {{title=Punkt Dramy: Efekt Fabularny}}" +
+          " {{cresult=[[0]]}}" +
+          " {{rule=Wydano 1 PD • Pozostało Punktów Dramy: " + next + " / 10}}";
+        startRoll(effectRoll, function(res) {
+          finishRoll(res.rollId, { cresult: "-1 PD" });
+        });
+      }
+    });
+  }
+
+  on("clicked:dramarzut", function() {
+    spendDramaPoint(true);
+  });
+
+  on("clicked:dramafabula", function() {
+    spendDramaPoint(false);
   });
 </script>
