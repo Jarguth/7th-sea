@@ -1,0 +1,1189 @@
+<!-- ======================================================================
+     7TH SEA (1. EDYCJA PL) - KARTA POSTACI DO ROLL20 (v6 - JUMPGATE CHAT FIX)
+     Wklej CAŁOŚĆ w zakładce "HTML Layout" w ustawieniach gry Roll20.
+     ====================================================================== -->
+
+<div class="sheet-wrapper">
+
+  <!-- PRZEŁĄCZNIK ZAKŁADEK -->
+  <input type="hidden" class="sheet-tabstoggle" name="attr_sheettab" value="glowna" />
+
+  <!-- NAGŁÓWEK + SZYBKI RZUT XkY + NAWIGACJA -->
+  <div class="sheet-header">
+    <div class="sheet-header-top">
+      <div class="sheet-brand">
+        <div class="sheet-brand-title">7th Sea</div>
+        <div class="sheet-brand-sub">Karta Bohatera Theah</div>
+      </div>
+
+      <div class="sheet-quick-roller" title="Uniwersalny rzut XkY (Rzucane k Zachowane)">
+        <span class="sheet-qr-label">Szybki rzut:</span>
+        <input type="number" class="sheet-qr-num" name="attr_quick_r" value="5" min="1" max="30" title="Kości rzucane (X)" />
+        <span class="sheet-qr-k">k</span>
+        <input type="number" class="sheet-qr-num" name="attr_quick_k" value="3" min="1" max="20" title="Kości zachowane (Y)" />
+        <select class="sheet-qr-select" name="attr_quick_expl" title="Zasada eksplodujących dziesiątek (d10!! dolicza przerzut do 10)">
+          <option value="d10!!" selected>Ekspl. 10</option>
+          <option value="d10">Bez ekspl.</option>
+        </select>
+        <button type="roll" class="sheet-roll-btn sheet-qr-btn"
+          value="&amp;{template:siodmemorze} {{name=@{character_name}}} {{title=Szybki Rzut}} {{pool=@{quick_r}k@{quick_k}}} {{result=[[ [[@{quick_r}]]@{quick_expl}kh[[@{quick_k}]] ]]}}">Rzuć</button>
+      </div>
+    </div>
+
+    <div class="sheet-tabs-nav">
+      <button type="action" name="act_glowna" class="sheet-tab-btn sheet-tab-btn-glowna">1. Postać i Walka</button>
+      <button type="action" name="act_umiejetnosci" class="sheet-tab-btn sheet-tab-btn-umiejetnosci">2. Umiejętności</button>
+      <button type="action" name="act_reputacja" class="sheet-tab-btn sheet-tab-btn-reputacja">3. Reputacja i Szkoły</button>
+      <button type="action" name="act_notatki" class="sheet-tab-btn sheet-tab-btn-notatki">4. Notatki i Historia</button>
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- ZAKŁADKA 1: STRONA GŁÓWNA (CECHY, PERSONALIA, WALKA, RANY)         -->
+  <!-- ================================================================== -->
+  <div class="sheet-tab-panel sheet-tab-glowna">
+
+    <div class="sheet-grid-top1">
+      <div class="sheet-box">
+        <div class="sheet-box-title">Cechy</div>
+        <div class="sheet-traits-list">
+          <div class="sheet-trait-row">
+            <button type="roll" class="sheet-roll-btn sheet-trait-btn" title="Rzut na Cechę: Krzepa (k10!! eksplodujące)"
+              value="&amp;{template:siodmemorze} {{name=@{character_name}}} {{title=Test Cechy: Krzepa}} {{pool=[[@{krzepa}+?{Dodatkowe rzucane (R)|0}]]k[[@{krzepa}+?{Dodatkowe zachowane (K)|0}]]}} {{result=[[ [[@{krzepa}+?{Dodatkowe rzucane (R)|0}]]d10!!kh[[@{krzepa}+?{Dodatkowe zachowane (K)|0}]] ]]}}">Krzepa</button>
+            <div class="sheet-dots sheet-dots-7">
+              <input type="radio" class="sheet-dot" name="attr_krzepa" value="1" title="1" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_krzepa" value="2" checked title="2" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_krzepa" value="3" title="3" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_krzepa" value="4" title="4" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_krzepa" value="5" title="5" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_krzepa" value="6" title="6 (Legendarna)" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_krzepa" value="7" title="7 (Legendarna)" /><span></span>
+            </div>
+          </div>
+          <div class="sheet-trait-row">
+            <button type="roll" class="sheet-roll-btn sheet-trait-btn" title="Rzut na Cechę: Gibkość (k10!! eksplodujące)"
+              value="&amp;{template:siodmemorze} {{name=@{character_name}}} {{title=Test Cechy: Gibkość}} {{pool=[[@{gibkosc}+?{Dodatkowe rzucane (R)|0}]]k[[@{gibkosc}+?{Dodatkowe zachowane (K)|0}]]}} {{result=[[ [[@{gibkosc}+?{Dodatkowe rzucane (R)|0}]]d10!!kh[[@{gibkosc}+?{Dodatkowe zachowane (K)|0}]] ]]}}">Gibkość</button>
+            <div class="sheet-dots sheet-dots-7">
+              <input type="radio" class="sheet-dot" name="attr_gibkosc" value="1" title="1" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_gibkosc" value="2" checked title="2" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_gibkosc" value="3" title="3" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_gibkosc" value="4" title="4" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_gibkosc" value="5" title="5" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_gibkosc" value="6" title="6 (Legendarna)" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_gibkosc" value="7" title="7 (Legendarna)" /><span></span>
+            </div>
+          </div>
+          <div class="sheet-trait-row">
+            <button type="roll" class="sheet-roll-btn sheet-trait-btn" title="Rzut na Cechę: Spryt (k10!! eksplodujące)"
+              value="&amp;{template:siodmemorze} {{name=@{character_name}}} {{title=Test Cechy: Spryt}} {{pool=[[@{spryt}+?{Dodatkowe rzucane (R)|0}]]k[[@{spryt}+?{Dodatkowe zachowane (K)|0}]]}} {{result=[[ [[@{spryt}+?{Dodatkowe rzucane (R)|0}]]d10!!kh[[@{spryt}+?{Dodatkowe zachowane (K)|0}]] ]]}}">Spryt</button>
+            <div class="sheet-dots sheet-dots-7">
+              <input type="radio" class="sheet-dot" name="attr_spryt" value="1" title="1" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_spryt" value="2" checked title="2" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_spryt" value="3" title="3" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_spryt" value="4" title="4" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_spryt" value="5" title="5" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_spryt" value="6" title="6 (Legendarna)" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_spryt" value="7" title="7 (Legendarna)" /><span></span>
+            </div>
+          </div>
+          <div class="sheet-trait-row">
+            <button type="roll" class="sheet-roll-btn sheet-trait-btn" title="Rzut na Cechę: Rezon (k10!! eksplodujące)"
+              value="&amp;{template:siodmemorze} {{name=@{character_name}}} {{title=Test Cechy: Rezon}} {{pool=[[@{rezon}+?{Dodatkowe rzucane (R)|0}]]k[[@{rezon}+?{Dodatkowe zachowane (K)|0}]]}} {{result=[[ [[@{rezon}+?{Dodatkowe rzucane (R)|0}]]d10!!kh[[@{rezon}+?{Dodatkowe zachowane (K)|0}]] ]]}}">Rezon</button>
+            <div class="sheet-dots sheet-dots-7">
+              <input type="radio" class="sheet-dot" name="attr_rezon" value="1" title="1" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_rezon" value="2" checked title="2" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_rezon" value="3" title="3" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_rezon" value="4" title="4" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_rezon" value="5" title="5" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_rezon" value="6" title="6 (Legendarna)" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_rezon" value="7" title="7 (Legendarna)" /><span></span>
+            </div>
+          </div>
+          <div class="sheet-trait-row">
+            <button type="roll" class="sheet-roll-btn sheet-trait-btn" title="Rzut na Cechę: Animusz (k10!! eksplodujące)"
+              value="&amp;{template:siodmemorze} {{name=@{character_name}}} {{title=Test Cechy: Animusz}} {{pool=[[@{animusz}+?{Dodatkowe rzucane (R)|0}]]k[[@{animusz}+?{Dodatkowe zachowane (K)|0}]]}} {{result=[[ [[@{animusz}+?{Dodatkowe rzucane (R)|0}]]d10!!kh[[@{animusz}+?{Dodatkowe zachowane (K)|0}]] ]]}}">Animusz</button>
+            <div class="sheet-dots sheet-dots-7">
+              <input type="radio" class="sheet-dot" name="attr_animusz" value="1" title="1" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_animusz" value="2" checked title="2" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_animusz" value="3" title="3" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_animusz" value="4" title="4" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_animusz" value="5" title="5" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_animusz" value="6" title="6 (Legendarna)" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_animusz" value="7" title="7 (Legendarna)" /><span></span>
+            </div>
+          </div>
+        </div>
+        <div class="sheet-hint-micro">Kliknij nazwę Cechy, aby rzucić (k10!! eksplodujące). Dwie ostatnie kropki to poziom 6–7.</div>
+      </div>
+
+      <div class="sheet-box">
+        <div class="sheet-box-title">Personalia</div>
+        <div class="sheet-bio-grid">
+          <label class="sheet-bio-row"><span>Imię</span><input type="text" name="attr_character_name" /></label>
+          <label class="sheet-bio-row"><span>Narodowość</span><input type="text" name="attr_narodowosc" /></label>
+          <label class="sheet-bio-row"><span>Profesja</span><input type="text" name="attr_profesja" /></label>
+          <label class="sheet-bio-row"><span>Członkostwo</span><input type="text" name="attr_czlonkostwo" /></label>
+          <label class="sheet-bio-row"><span>Arkanum</span><input type="text" name="attr_arkanum" /></label>
+          <label class="sheet-bio-row"><span>Doświadczenie</span><input type="text" name="attr_doswiadczenie" /></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-grid-3col-mid">
+      <div class="sheet-box">
+        <div class="sheet-box-title">Eksplodujące Kości</div>
+        <table class="sheet-ref-table">
+          <thead><tr><th>Bgł.</th><th>Zasada kości</th></tr></thead>
+          <tbody>
+            <tr><td><strong>0</strong></td><td>PT+5; Brak Eksplo. Kości</td></tr>
+            <tr><td><strong>1</strong></td><td>Brak Eksplodujących Kości</td></tr>
+            <tr><td><strong>2</strong></td><td>1 Eksplodująca Kość</td></tr>
+            <tr><td><strong>3</strong></td><td>2 Eksplodujące Kości</td></tr>
+            <tr><td><strong>4</strong></td><td>4 Eksplodujące Kości</td></tr>
+            <tr><td><strong>5+</strong></td><td>Dowolna liczba Eksplo. Kości</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="sheet-box">
+        <div class="sheet-box-title">Języki</div>
+        <div class="sheet-sub-header sheet-lang-hdr"><span>Język</span><span title="Czytanie / Pisanie">C / P</span></div>
+        <fieldset class="repeating_jezyki">
+          <div class="sheet-lang-row">
+            <input type="text" name="attr_jezyk_nazwa" placeholder="Nazwa języka" />
+            <div class="sheet-cp-checks">
+              <input type="checkbox" name="attr_jezyk_c" value="1" title="Czytanie (C)" />
+              <input type="checkbox" name="attr_jezyk_p" value="1" title="Pisanie (P)" />
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="sheet-box">
+        <div class="sheet-box-title">Zaszłości</div>
+        <div class="sheet-sub-header sheet-bg-hdr"><span>Zaszłość</span><span>Poz.</span></div>
+        <fieldset class="repeating_zaszlosci">
+          <div class="sheet-bg-row">
+            <input type="text" name="attr_zaszlosc_nazwa" placeholder="Opis zaszłości" />
+            <input type="number" class="sheet-num-sm" name="attr_zaszlosc_poz" value="1" min="0" max="5" />
+          </div>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="sheet-grid-3col-even">
+      <div class="sheet-box">
+        <div class="sheet-box-title">Czarnoksięstwo</div>
+        <input type="text" class="sheet-card-name-input" name="attr_czarn_nazwa" placeholder="Nazwa Czarnoksięstwa" />
+        <div class="sheet-knacks-container">
+          <div class="sheet-knack-row">
+            <button type="action" name="act_rollczarn1" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Zdolność) z limitem eksplodujących kości">k10</button>
+            <input type="text" class="sheet-knack-name" name="attr_czarn_bgl1_nazwa" placeholder="Zdolność 1" />
+            <select class="sheet-trait-select" name="attr_czarn_bgl1_cecha" title="Cecha do rzutu">
+              <option value="@{krzepa}">Krz</option>
+              <option value="@{gibkosc}">Gib</option>
+              <option value="@{spryt}" selected>Spr</option>
+              <option value="@{rezon}">Rez</option>
+              <option value="@{animusz}">Ani</option>
+            </select>
+            <div class="sheet-dots sheet-dots-6">
+              <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_czarn_bgl1_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl1_poz" value="1" title="Poziom 1" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl1_poz" value="2" title="Poziom 2" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl1_poz" value="3" title="Poziom 3" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl1_poz" value="4" title="Poziom 4" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl1_poz" value="5" title="Poziom 5" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_czarn_bgl1_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+            </div>
+          </div>
+          <div class="sheet-knack-row">
+            <button type="action" name="act_rollczarn2" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Zdolność) z limitem eksplodujących kości">k10</button>
+            <input type="text" class="sheet-knack-name" name="attr_czarn_bgl2_nazwa" placeholder="Zdolność 2" />
+            <select class="sheet-trait-select" name="attr_czarn_bgl2_cecha" title="Cecha do rzutu">
+              <option value="@{krzepa}">Krz</option>
+              <option value="@{gibkosc}">Gib</option>
+              <option value="@{spryt}" selected>Spr</option>
+              <option value="@{rezon}">Rez</option>
+              <option value="@{animusz}">Ani</option>
+            </select>
+            <div class="sheet-dots sheet-dots-6">
+              <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_czarn_bgl2_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl2_poz" value="1" title="Poziom 1" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl2_poz" value="2" title="Poziom 2" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl2_poz" value="3" title="Poziom 3" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl2_poz" value="4" title="Poziom 4" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl2_poz" value="5" title="Poziom 5" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_czarn_bgl2_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+            </div>
+          </div>
+          <div class="sheet-knack-row">
+            <button type="action" name="act_rollczarn3" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Zdolność) z limitem eksplodujących kości">k10</button>
+            <input type="text" class="sheet-knack-name" name="attr_czarn_bgl3_nazwa" placeholder="Zdolność 3" />
+            <select class="sheet-trait-select" name="attr_czarn_bgl3_cecha" title="Cecha do rzutu">
+              <option value="@{krzepa}">Krz</option>
+              <option value="@{gibkosc}">Gib</option>
+              <option value="@{spryt}" selected>Spr</option>
+              <option value="@{rezon}">Rez</option>
+              <option value="@{animusz}">Ani</option>
+            </select>
+            <div class="sheet-dots sheet-dots-6">
+              <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_czarn_bgl3_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl3_poz" value="1" title="Poziom 1" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl3_poz" value="2" title="Poziom 2" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl3_poz" value="3" title="Poziom 3" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl3_poz" value="4" title="Poziom 4" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl3_poz" value="5" title="Poziom 5" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_czarn_bgl3_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+            </div>
+          </div>
+          <div class="sheet-knack-row">
+            <button type="action" name="act_rollczarn4" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Zdolność) z limitem eksplodujących kości">k10</button>
+            <input type="text" class="sheet-knack-name" name="attr_czarn_bgl4_nazwa" placeholder="Zdolność 4" />
+            <select class="sheet-trait-select" name="attr_czarn_bgl4_cecha" title="Cecha do rzutu">
+              <option value="@{krzepa}">Krz</option>
+              <option value="@{gibkosc}">Gib</option>
+              <option value="@{spryt}" selected>Spr</option>
+              <option value="@{rezon}">Rez</option>
+              <option value="@{animusz}">Ani</option>
+            </select>
+            <div class="sheet-dots sheet-dots-6">
+              <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_czarn_bgl4_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl4_poz" value="1" title="Poziom 1" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl4_poz" value="2" title="Poziom 2" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl4_poz" value="3" title="Poziom 3" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl4_poz" value="4" title="Poziom 4" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl4_poz" value="5" title="Poziom 5" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_czarn_bgl4_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+            </div>
+          </div>
+          <div class="sheet-knack-row">
+            <button type="action" name="act_rollczarn5" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Zdolność) z limitem eksplodujących kości">k10</button>
+            <input type="text" class="sheet-knack-name" name="attr_czarn_bgl5_nazwa" placeholder="Zdolność 5" />
+            <select class="sheet-trait-select" name="attr_czarn_bgl5_cecha" title="Cecha do rzutu">
+              <option value="@{krzepa}">Krz</option>
+              <option value="@{gibkosc}">Gib</option>
+              <option value="@{spryt}" selected>Spr</option>
+              <option value="@{rezon}">Rez</option>
+              <option value="@{animusz}">Ani</option>
+            </select>
+            <div class="sheet-dots sheet-dots-6">
+              <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_czarn_bgl5_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl5_poz" value="1" title="Poziom 1" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl5_poz" value="2" title="Poziom 2" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl5_poz" value="3" title="Poziom 3" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl5_poz" value="4" title="Poziom 4" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_czarn_bgl5_poz" value="5" title="Poziom 5" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_czarn_bgl5_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+            </div>
+          </div>
+        </div>
+        <div class="sheet-mastery-row">
+          <span>Mistrzostwo</span>
+          <div class="sheet-dots sheet-dots-3">
+            <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_czarn_mistrzostwo" value="0" checked title="0" /><span></span>
+            <input type="radio" class="sheet-dot" name="attr_czarn_mistrzostwo" value="1" title="1 – Uczeń" /><span></span>
+            <input type="radio" class="sheet-dot" name="attr_czarn_mistrzostwo" value="2" title="2 – Czeladnik" /><span></span>
+            <input type="radio" class="sheet-dot" name="attr_czarn_mistrzostwo" value="3" title="3 – Mistrz" /><span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-box">
+        <div class="sheet-box-title">Szkoła</div>
+        <input type="text" class="sheet-card-name-input" name="attr_szkola1_nazwa" placeholder="Nazwa Szkoły Walki" />
+        <div class="sheet-knacks-container">
+          <div class="sheet-knack-row">
+            <button type="action" name="act_rollszkola1" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Technika) z limitem eksplodujących kości">k10</button>
+            <input type="text" class="sheet-knack-name" name="attr_szkola1_bgl1_nazwa" placeholder="Technika 1" />
+            <select class="sheet-trait-select" name="attr_szkola1_bgl1_cecha" title="Cecha do rzutu">
+              <option value="@{krzepa}">Krz</option>
+              <option value="@{gibkosc}" selected>Gib</option>
+              <option value="@{spryt}">Spr</option>
+              <option value="@{rezon}">Rez</option>
+              <option value="@{animusz}">Ani</option>
+            </select>
+            <div class="sheet-dots sheet-dots-6">
+              <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_szkola1_bgl1_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl1_poz" value="1" title="Poziom 1" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl1_poz" value="2" title="Poziom 2" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl1_poz" value="3" title="Poziom 3" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl1_poz" value="4" title="Poziom 4" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl1_poz" value="5" title="Poziom 5" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_szkola1_bgl1_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+            </div>
+          </div>
+          <div class="sheet-knack-row">
+            <button type="action" name="act_rollszkola2" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Technika) z limitem eksplodujących kości">k10</button>
+            <input type="text" class="sheet-knack-name" name="attr_szkola1_bgl2_nazwa" placeholder="Technika 2" />
+            <select class="sheet-trait-select" name="attr_szkola1_bgl2_cecha" title="Cecha do rzutu">
+              <option value="@{krzepa}">Krz</option>
+              <option value="@{gibkosc}" selected>Gib</option>
+              <option value="@{spryt}">Spr</option>
+              <option value="@{rezon}">Rez</option>
+              <option value="@{animusz}">Ani</option>
+            </select>
+            <div class="sheet-dots sheet-dots-6">
+              <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_szkola1_bgl2_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl2_poz" value="1" title="Poziom 1" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl2_poz" value="2" title="Poziom 2" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl2_poz" value="3" title="Poziom 3" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl2_poz" value="4" title="Poziom 4" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl2_poz" value="5" title="Poziom 5" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_szkola1_bgl2_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+            </div>
+          </div>
+          <div class="sheet-knack-row">
+            <button type="action" name="act_rollszkola3" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Technika) z limitem eksplodujących kości">k10</button>
+            <input type="text" class="sheet-knack-name" name="attr_szkola1_bgl3_nazwa" placeholder="Technika 3" />
+            <select class="sheet-trait-select" name="attr_szkola1_bgl3_cecha" title="Cecha do rzutu">
+              <option value="@{krzepa}">Krz</option>
+              <option value="@{gibkosc}" selected>Gib</option>
+              <option value="@{spryt}">Spr</option>
+              <option value="@{rezon}">Rez</option>
+              <option value="@{animusz}">Ani</option>
+            </select>
+            <div class="sheet-dots sheet-dots-6">
+              <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_szkola1_bgl3_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl3_poz" value="1" title="Poziom 1" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl3_poz" value="2" title="Poziom 2" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl3_poz" value="3" title="Poziom 3" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl3_poz" value="4" title="Poziom 4" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl3_poz" value="5" title="Poziom 5" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_szkola1_bgl3_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+            </div>
+          </div>
+          <div class="sheet-knack-row">
+            <button type="action" name="act_rollszkola4" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Technika) z limitem eksplodujących kości">k10</button>
+            <input type="text" class="sheet-knack-name" name="attr_szkola1_bgl4_nazwa" placeholder="Technika 4" />
+            <select class="sheet-trait-select" name="attr_szkola1_bgl4_cecha" title="Cecha do rzutu">
+              <option value="@{krzepa}">Krz</option>
+              <option value="@{gibkosc}" selected>Gib</option>
+              <option value="@{spryt}">Spr</option>
+              <option value="@{rezon}">Rez</option>
+              <option value="@{animusz}">Ani</option>
+            </select>
+            <div class="sheet-dots sheet-dots-6">
+              <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_szkola1_bgl4_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl4_poz" value="1" title="Poziom 1" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl4_poz" value="2" title="Poziom 2" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl4_poz" value="3" title="Poziom 3" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl4_poz" value="4" title="Poziom 4" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl4_poz" value="5" title="Poziom 5" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_szkola1_bgl4_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+            </div>
+          </div>
+          <div class="sheet-knack-row">
+            <button type="action" name="act_rollszkola5" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Technika) z limitem eksplodujących kości">k10</button>
+            <input type="text" class="sheet-knack-name" name="attr_szkola1_bgl5_nazwa" placeholder="Technika 5" />
+            <select class="sheet-trait-select" name="attr_szkola1_bgl5_cecha" title="Cecha do rzutu">
+              <option value="@{krzepa}">Krz</option>
+              <option value="@{gibkosc}" selected>Gib</option>
+              <option value="@{spryt}">Spr</option>
+              <option value="@{rezon}">Rez</option>
+              <option value="@{animusz}">Ani</option>
+            </select>
+            <div class="sheet-dots sheet-dots-6">
+              <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_szkola1_bgl5_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl5_poz" value="1" title="Poziom 1" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl5_poz" value="2" title="Poziom 2" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl5_poz" value="3" title="Poziom 3" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl5_poz" value="4" title="Poziom 4" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola1_bgl5_poz" value="5" title="Poziom 5" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_szkola1_bgl5_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+            </div>
+          </div>
+        </div>
+        <div class="sheet-mastery-row">
+          <span>Mistrzostwo</span>
+          <div class="sheet-dots sheet-dots-3">
+            <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_szkola1_mistrzostwo" value="0" checked title="0" /><span></span>
+            <input type="radio" class="sheet-dot" name="attr_szkola1_mistrzostwo" value="1" title="1 – Uczeń" /><span></span>
+            <input type="radio" class="sheet-dot" name="attr_szkola1_mistrzostwo" value="2" title="2 – Czeladnik" /><span></span>
+            <input type="radio" class="sheet-dot" name="attr_szkola1_mistrzostwo" value="3" title="3 – Mistrz" /><span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet-box">
+        <div class="sheet-box-title">Zalety / Zdolności specjalne</div>
+        <fieldset class="repeating_zalety">
+          <div class="sheet-adv-row"><input type="text" name="attr_zaleta_nazwa" placeholder="Nazwa zalety lub zdolności" /></div>
+        </fieldset>
+      </div>
+    </div>
+
+    <div class="sheet-grid-combat">
+      <div class="sheet-combat-left">
+        <div class="sheet-box">
+          <div class="sheet-box-title">Broń / Walka</div>
+          <div class="sheet-weapon-hdr">
+            <span></span><span>Rodzaj</span><span title="Wartość Obrażeń (Rzucane k Zachowane)">WO</span><span title="Dodaj Krzepę do rzucanych kości obrażeń (broń biała)">+Krz</span><span title="Zasięg / Modyfikator Bliski">Bliski</span><span title="Zasięg / Modyfikator Daleki">Daleki</span><span>Ładowanie</span>
+          </div>
+          <fieldset class="repeating_bronie">
+            <div class="sheet-weapon-row">
+              <button type="roll" class="sheet-roll-btn sheet-roll-sm" title="Rzut na Obrażenia (WO, k10!! eksplodujące)"
+                value="&amp;{template:siodmemorze} {{name=@{character_name}}} {{title=Obrażenia: @{bron_rodzaj}}} {{pool=[[@{bron_wo_r}+@{bron_krzepa}+?{Bonus kości obrażeń (R)|0}]]k[[@{bron_wo_k}+?{Bonus zachowanych (K)|0}]]}} {{result=[[ [[@{bron_wo_r}+@{bron_krzepa}+?{Bonus kości obrażeń (R)|0}]]d10!!kh[[@{bron_wo_k}+?{Bonus zachowanych (K)|0}]] ]]}}">WO</button>
+              <input type="text" name="attr_bron_rodzaj" placeholder="np. Rapier, Pistolet" />
+              <div class="sheet-wo-box">
+                <input type="number" name="attr_bron_wo_r" value="2" min="0" max="20" /><span>k</span><input type="number" name="attr_bron_wo_k" value="2" min="1" max="10" />
+              </div>
+              <input type="checkbox" class="sheet-center-chk" name="attr_bron_krzepa" value="@{krzepa}" checked title="Dodaj Krzepę do WO (broń biała)" />
+              <input type="text" name="attr_bron_bliski" placeholder="— / —" />
+              <input type="text" name="attr_bron_daleki" placeholder="— / —" />
+              <input type="text" name="attr_bron_ladowanie" placeholder="—" />
+            </div>
+          </fieldset>
+          <div class="sheet-ammo-row"><span>Amunicja:</span><input type="text" name="attr_amunicja" placeholder="np. Kule i proch x12..." /></div>
+        </div>
+
+        <div class="sheet-box">
+          <div class="sheet-box-title">Ważny / Podręczny Ekwipunek</div>
+          <textarea class="sheet-equip-area" name="attr_ekwipunek_podreczny" placeholder="Broń zapasowa, pancerz, sakiewka, przedmioty podręczne..."></textarea>
+        </div>
+      </div>
+
+      <div class="sheet-combat-right">
+        <div class="sheet-box sheet-defense-wounds">
+          <div class="sheet-box-title">Obrona Pasywna</div>
+          <div class="sheet-pd-hdr"><span>Biegłość obronna / Styl</span><span>PT</span></div>
+          <div class="sheet-pd-row"><input type="text" name="attr_op_nazwa1" placeholder="np. Praca Nóg" /><input type="number" class="sheet-num-sm" name="attr_op_pt1" value="5" /></div>
+          <div class="sheet-pd-row"><input type="text" name="attr_op_nazwa2" placeholder="np. Parowanie" /><input type="number" class="sheet-num-sm" name="attr_op_pt2" value="5" /></div>
+          <div class="sheet-pd-row"><input type="text" name="attr_op_nazwa3" placeholder="Inna obrona" /><input type="number" class="sheet-num-sm" name="attr_op_pt3" value="5" /></div>
+
+          <hr class="sheet-divider" />
+
+          <div class="sheet-box-title">Rany Powierzchowne</div>
+          <div class="sheet-flesh-row">
+            <input type="number" class="sheet-flesh-input" name="attr_rany_powierzchowne" value="0" min="0" />
+            <button type="roll" class="sheet-roll-btn sheet-wound-btn" title="Rzut na Test Zranienia (Krzepa k Krzepa, k10!! eksplodujące)"
+              value="&amp;{template:siodmemorze} {{name=@{character_name}}} {{title=Test Zranienia}} {{pool=[[@{krzepa}+?{Dodatkowe R|0}]]k[[@{krzepa}+?{Dodatkowe K|0}]]}} {{pt=@{rany_powierzchowne} (Rany Pow.)}} {{result=[[ [[@{krzepa}+?{Dodatkowe R|0}]]d10!!kh[[@{krzepa}+?{Dodatkowe K|0}]] ]]}}">Test Zranienia</button>
+          </div>
+          <label class="sheet-woundcheck-note"><span>Modyfikator / Notatka Testu:</span><input type="text" name="attr_test_zranienia_opis" placeholder="np. Krzepa k Krzepa" /></label>
+
+          <hr class="sheet-divider" />
+
+          <div class="sheet-box-title">Poważne Rany</div>
+          <div class="sheet-dramatic-wrap"><div class="sheet-dots sheet-dots-10"><input type="radio" class="sheet-dot sheet-dot-zero" name="attr_powazne_rany" value="0" checked title="0 (brak ran)" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-wound" name="attr_powazne_rany" value="1" title="Poważne Rany: 1" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-wound" name="attr_powazne_rany" value="2" title="Poważne Rany: 2" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-wound" name="attr_powazne_rany" value="3" title="Poważne Rany: 3" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-wound" name="attr_powazne_rany" value="4" title="Poważne Rany: 4" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-wound" name="attr_powazne_rany" value="5" title="Poważne Rany: 5" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-wound" name="attr_powazne_rany" value="6" title="Poważne Rany: 6" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-wound" name="attr_powazne_rany" value="7" title="Poważne Rany: 7" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-wound" name="attr_powazne_rany" value="8" title="Poważne Rany: 8" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-wound" name="attr_powazne_rany" value="9" title="Poważne Rany: 9" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-wound" name="attr_powazne_rany" value="10" title="Poważne Rany: 10" /><span></span></div></div>
+
+          <div class="sheet-thresholds-row">
+            <label><span>Okaleczony</span><input type="number" class="sheet-num-sm" name="attr_okaleczony" value="2" title="Domyślnie = Rezon" /></label>
+            <span class="sheet-slash">/</span>
+            <label><span>Nieprzytomny</span><input type="number" class="sheet-num-sm" name="attr_nieprzytomny" value="4" title="Domyślnie = 2 × Rezon" /></label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ZAKŁADKA 2: UMIEJĘTNOŚCI I BIEGŁOŚCI -->
+  <div class="sheet-tab-panel sheet-tab-umiejetnosci">
+    <div class="sheet-section-banner">
+      <div>
+        <strong>Umiejętności i Biegłości</strong>
+        <span class="sheet-banner-sub">Kliknij <em>+Add</em> poniżej, aby dodać nową Umiejętność (każda mieści 7 Biegłości z kropkami 0–5 + 1 oraz rzutem uwzględniającym limit eksplodujących kości).</span>
+      </div>
+    </div>
+
+    <div class="sheet-skills-grid-wrap">
+      <fieldset class="repeating_umiejetnosci">
+        <div class="sheet-box sheet-skill-card">
+          <div class="sheet-skill-header">
+            <span class="sheet-skill-tag">Umiejętność</span>
+            <input type="text" class="sheet-skill-title-input" name="attr_umiejetnosc_nazwa" placeholder="np. Atletyka, Szermierka, Dworzanin..." />
+          </div>
+          <div class="sheet-knacks-container">
+            <div class="sheet-knack-row">
+              <button type="action" name="act_rollbgl1" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Biegłość) z limitem eksplodujących kości">k10</button>
+              <input type="text" class="sheet-knack-name" name="attr_bgl1_nazwa" placeholder="Biegłość 1" />
+              <select class="sheet-trait-select" name="attr_bgl1_cecha" title="Cecha do rzutu">
+                <option value="@{krzepa}">Krz</option>
+                <option value="@{gibkosc}" selected>Gib</option>
+                <option value="@{spryt}">Spr</option>
+                <option value="@{rezon}">Rez</option>
+                <option value="@{animusz}">Ani</option>
+              </select>
+              <div class="sheet-dots sheet-dots-6">
+                <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_bgl1_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl1_poz" value="1" title="Poziom 1" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl1_poz" value="2" title="Poziom 2" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl1_poz" value="3" title="Poziom 3" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl1_poz" value="4" title="Poziom 4" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl1_poz" value="5" title="Poziom 5" /><span></span>
+                <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_bgl1_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+              </div>
+            </div>
+            <div class="sheet-knack-row">
+              <button type="action" name="act_rollbgl2" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Biegłość) z limitem eksplodujących kości">k10</button>
+              <input type="text" class="sheet-knack-name" name="attr_bgl2_nazwa" placeholder="Biegłość 2" />
+              <select class="sheet-trait-select" name="attr_bgl2_cecha" title="Cecha do rzutu">
+                <option value="@{krzepa}">Krz</option>
+                <option value="@{gibkosc}" selected>Gib</option>
+                <option value="@{spryt}">Spr</option>
+                <option value="@{rezon}">Rez</option>
+                <option value="@{animusz}">Ani</option>
+              </select>
+              <div class="sheet-dots sheet-dots-6">
+                <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_bgl2_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl2_poz" value="1" title="Poziom 1" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl2_poz" value="2" title="Poziom 2" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl2_poz" value="3" title="Poziom 3" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl2_poz" value="4" title="Poziom 4" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl2_poz" value="5" title="Poziom 5" /><span></span>
+                <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_bgl2_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+              </div>
+            </div>
+            <div class="sheet-knack-row">
+              <button type="action" name="act_rollbgl3" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Biegłość) z limitem eksplodujących kości">k10</button>
+              <input type="text" class="sheet-knack-name" name="attr_bgl3_nazwa" placeholder="Biegłość 3" />
+              <select class="sheet-trait-select" name="attr_bgl3_cecha" title="Cecha do rzutu">
+                <option value="@{krzepa}">Krz</option>
+                <option value="@{gibkosc}" selected>Gib</option>
+                <option value="@{spryt}">Spr</option>
+                <option value="@{rezon}">Rez</option>
+                <option value="@{animusz}">Ani</option>
+              </select>
+              <div class="sheet-dots sheet-dots-6">
+                <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_bgl3_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl3_poz" value="1" title="Poziom 1" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl3_poz" value="2" title="Poziom 2" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl3_poz" value="3" title="Poziom 3" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl3_poz" value="4" title="Poziom 4" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl3_poz" value="5" title="Poziom 5" /><span></span>
+                <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_bgl3_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+              </div>
+            </div>
+            <div class="sheet-knack-row">
+              <button type="action" name="act_rollbgl4" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Biegłość) z limitem eksplodujących kości">k10</button>
+              <input type="text" class="sheet-knack-name" name="attr_bgl4_nazwa" placeholder="Biegłość 4" />
+              <select class="sheet-trait-select" name="attr_bgl4_cecha" title="Cecha do rzutu">
+                <option value="@{krzepa}">Krz</option>
+                <option value="@{gibkosc}" selected>Gib</option>
+                <option value="@{spryt}">Spr</option>
+                <option value="@{rezon}">Rez</option>
+                <option value="@{animusz}">Ani</option>
+              </select>
+              <div class="sheet-dots sheet-dots-6">
+                <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_bgl4_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl4_poz" value="1" title="Poziom 1" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl4_poz" value="2" title="Poziom 2" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl4_poz" value="3" title="Poziom 3" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl4_poz" value="4" title="Poziom 4" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl4_poz" value="5" title="Poziom 5" /><span></span>
+                <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_bgl4_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+              </div>
+            </div>
+            <div class="sheet-knack-row">
+              <button type="action" name="act_rollbgl5" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Biegłość) z limitem eksplodujących kości">k10</button>
+              <input type="text" class="sheet-knack-name" name="attr_bgl5_nazwa" placeholder="Biegłość 5" />
+              <select class="sheet-trait-select" name="attr_bgl5_cecha" title="Cecha do rzutu">
+                <option value="@{krzepa}">Krz</option>
+                <option value="@{gibkosc}" selected>Gib</option>
+                <option value="@{spryt}">Spr</option>
+                <option value="@{rezon}">Rez</option>
+                <option value="@{animusz}">Ani</option>
+              </select>
+              <div class="sheet-dots sheet-dots-6">
+                <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_bgl5_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl5_poz" value="1" title="Poziom 1" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl5_poz" value="2" title="Poziom 2" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl5_poz" value="3" title="Poziom 3" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl5_poz" value="4" title="Poziom 4" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl5_poz" value="5" title="Poziom 5" /><span></span>
+                <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_bgl5_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+              </div>
+            </div>
+            <div class="sheet-knack-row">
+              <button type="action" name="act_rollbgl6" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Biegłość) z limitem eksplodujących kości">k10</button>
+              <input type="text" class="sheet-knack-name" name="attr_bgl6_nazwa" placeholder="Biegłość 6" />
+              <select class="sheet-trait-select" name="attr_bgl6_cecha" title="Cecha do rzutu">
+                <option value="@{krzepa}">Krz</option>
+                <option value="@{gibkosc}" selected>Gib</option>
+                <option value="@{spryt}">Spr</option>
+                <option value="@{rezon}">Rez</option>
+                <option value="@{animusz}">Ani</option>
+              </select>
+              <div class="sheet-dots sheet-dots-6">
+                <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_bgl6_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl6_poz" value="1" title="Poziom 1" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl6_poz" value="2" title="Poziom 2" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl6_poz" value="3" title="Poziom 3" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl6_poz" value="4" title="Poziom 4" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl6_poz" value="5" title="Poziom 5" /><span></span>
+                <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_bgl6_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+              </div>
+            </div>
+            <div class="sheet-knack-row">
+              <button type="action" name="act_rollbgl7" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Biegłość) z limitem eksplodujących kości">k10</button>
+              <input type="text" class="sheet-knack-name" name="attr_bgl7_nazwa" placeholder="Biegłość 7" />
+              <select class="sheet-trait-select" name="attr_bgl7_cecha" title="Cecha do rzutu">
+                <option value="@{krzepa}">Krz</option>
+                <option value="@{gibkosc}" selected>Gib</option>
+                <option value="@{spryt}">Spr</option>
+                <option value="@{rezon}">Rez</option>
+                <option value="@{animusz}">Ani</option>
+              </select>
+              <div class="sheet-dots sheet-dots-6">
+                <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_bgl7_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl7_poz" value="1" title="Poziom 1" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl7_poz" value="2" title="Poziom 2" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl7_poz" value="3" title="Poziom 3" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl7_poz" value="4" title="Poziom 4" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl7_poz" value="5" title="Poziom 5" /><span></span>
+                <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_bgl7_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+
+  <!-- ZAKŁADKA 3: REPUTACJA, KONTAKTY, MAJĄTEK, SZKOŁY -->
+  <div class="sheet-tab-panel sheet-tab-reputacja">
+    <div class="sheet-grid-rep">
+      <div class="sheet-rep-left">
+        <div class="sheet-box">
+          <div class="sheet-box-title">Reputacja</div>
+          <table class="sheet-rep-table">
+            <thead><tr><th>Kraj</th><th>Socjalna</th><th>Wojskowa</th><th>Średnia</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="sheet-nation-name">Avalon</td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_avalon_soc" value="0" /></td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_avalon_woj" value="0" /></td>
+                <td><input type="text" class="sheet-num-input sheet-readonly" name="attr_rep_avalon_sr" value="0" readonly /></td>
+              </tr>
+              <tr>
+                <td class="sheet-nation-name">Castille</td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_castille_soc" value="0" /></td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_castille_woj" value="0" /></td>
+                <td><input type="text" class="sheet-num-input sheet-readonly" name="attr_rep_castille_sr" value="0" readonly /></td>
+              </tr>
+              <tr>
+                <td class="sheet-nation-name">Eisen</td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_eisen_soc" value="0" /></td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_eisen_woj" value="0" /></td>
+                <td><input type="text" class="sheet-num-input sheet-readonly" name="attr_rep_eisen_sr" value="0" readonly /></td>
+              </tr>
+              <tr>
+                <td class="sheet-nation-name">Imp. Półksiężyca</td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_polksiezyc_soc" value="0" /></td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_polksiezyc_woj" value="0" /></td>
+                <td><input type="text" class="sheet-num-input sheet-readonly" name="attr_rep_polksiezyc_sr" value="0" readonly /></td>
+              </tr>
+              <tr>
+                <td class="sheet-nation-name">Montaigne</td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_montaigne_soc" value="0" /></td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_montaigne_woj" value="0" /></td>
+                <td><input type="text" class="sheet-num-input sheet-readonly" name="attr_rep_montaigne_sr" value="0" readonly /></td>
+              </tr>
+              <tr>
+                <td class="sheet-nation-name">Rzeczpospolita</td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_rzeczpospolita_soc" value="0" /></td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_rzeczpospolita_woj" value="0" /></td>
+                <td><input type="text" class="sheet-num-input sheet-readonly" name="attr_rep_rzeczpospolita_sr" value="0" readonly /></td>
+              </tr>
+              <tr>
+                <td class="sheet-nation-name">Ussuria</td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_ussuria_soc" value="0" /></td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_ussuria_woj" value="0" /></td>
+                <td><input type="text" class="sheet-num-input sheet-readonly" name="attr_rep_ussuria_sr" value="0" readonly /></td>
+              </tr>
+              <tr>
+                <td class="sheet-nation-name">Vendel</td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_vendel_soc" value="0" /></td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_vendel_woj" value="0" /></td>
+                <td><input type="text" class="sheet-num-input sheet-readonly" name="attr_rep_vendel_sr" value="0" readonly /></td>
+              </tr>
+              <tr>
+                <td class="sheet-nation-name">Vesten</td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_vesten_soc" value="0" /></td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_vesten_woj" value="0" /></td>
+                <td><input type="text" class="sheet-num-input sheet-readonly" name="attr_rep_vesten_sr" value="0" readonly /></td>
+              </tr>
+              <tr>
+                <td class="sheet-nation-name">Vodacce</td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_vodacce_soc" value="0" /></td>
+                <td><input type="number" class="sheet-num-input" name="attr_rep_vodacce_woj" value="0" /></td>
+                <td><input type="text" class="sheet-num-input sheet-readonly" name="attr_rep_vodacce_sr" value="0" readonly /></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="sheet-rep-total-row"><span>Reputacja Ogólna</span><input type="number" class="sheet-num-input" name="attr_reputacja_ogolna" value="0" /></div>
+          <div class="sheet-corrupt-row"><span>Zepsucie</span><div class="sheet-dots sheet-dots-10"><input type="radio" class="sheet-dot sheet-dot-zero" name="attr_zepsucie" value="0" checked title="0 (wyzeruj)" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-corrupt" name="attr_zepsucie" value="1" title="Zepsucie: 1" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-corrupt" name="attr_zepsucie" value="2" title="Zepsucie: 2" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-corrupt" name="attr_zepsucie" value="3" title="Zepsucie: 3" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-corrupt" name="attr_zepsucie" value="4" title="Zepsucie: 4" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-corrupt" name="attr_zepsucie" value="5" title="Zepsucie: 5" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-corrupt" name="attr_zepsucie" value="6" title="Zepsucie: 6" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-corrupt" name="attr_zepsucie" value="7" title="Zepsucie: 7" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-corrupt" name="attr_zepsucie" value="8" title="Zepsucie: 8" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-corrupt" name="attr_zepsucie" value="9" title="Zepsucie: 9" /><span></span>
+              <input type="radio" class="sheet-dot sheet-dot-corrupt" name="attr_zepsucie" value="10" title="Zepsucie: 10" /><span></span></div></div>
+        </div>
+
+        <div class="sheet-box">
+          <div class="sheet-box-title">Dochody / Posiadłości / Majątek</div>
+          <div class="sheet-sub-header sheet-wealth-hdr"><span>Posiadłość / Źródło dochodu</span><span>Wartość / Dochód</span></div>
+          <fieldset class="repeating_majatek">
+            <div class="sheet-wealth-row">
+              <input type="text" name="attr_majatek_nazwa" placeholder="np. Kamienica, okręt, gildery..." />
+              <input type="text" name="attr_majatek_wartosc" placeholder="np. 500 g." />
+            </div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="sheet-rep-right">
+        <div class="sheet-box sheet-contacts-box">
+          <div class="sheet-box-title">Kontakty / Znajomości</div>
+          <div class="sheet-sub-header sheet-contact-hdr"><span>Imię, rola i opis kontaktu</span><span>Poziom</span></div>
+          <fieldset class="repeating_kontakty">
+            <div class="sheet-contact-row">
+              <input type="text" name="attr_kontakt_nazwa" placeholder="Imię i funkcja..." />
+              <div class="sheet-dots sheet-dots-3">
+                <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_kontakt_poz" value="0" checked title="0" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_kontakt_poz" value="1" title="1 – Informator" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_kontakt_poz" value="2" title="2 – Zaufany" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_kontakt_poz" value="3" title="3 – Przyjaciel" /><span></span>
+              </div>
+            </div>
+          </fieldset>
+          <div class="sheet-contact-legend">1 – Informator &nbsp;|&nbsp; 2 – Zaufany &nbsp;|&nbsp; 3 – Przyjaciel</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-section-banner sheet-mt">
+      <div>
+        <strong>Dodatkowe Szkoły Walki / Czarnoksięstwa</strong>
+        <span class="sheet-banner-sub">Kliknij <em>+Add</em>, aby dodać kolejną Szkołę wraz z 5 technikami, Mistrzostwem i Zdolnościami Specjalnymi.</span>
+      </div>
+    </div>
+
+    <div class="sheet-schools-grid-wrap">
+      <fieldset class="repeating_szkoly">
+        <div class="sheet-box sheet-school-card">
+          <div class="sheet-skill-header">
+            <span class="sheet-skill-tag">Szkoła</span>
+            <input type="text" class="sheet-skill-title-input" name="attr_szkola_nazwa" placeholder="Nazwa Szkoły..." />
+          </div>
+          <div class="sheet-knacks-container">
+            <div class="sheet-knack-row">
+              <button type="action" name="act_rollbgl1" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Technika) z limitem eksplodujących kości">k10</button>
+              <input type="text" class="sheet-knack-name" name="attr_bgl1_nazwa" placeholder="Technika 1" />
+              <select class="sheet-trait-select" name="attr_bgl1_cecha" title="Cecha do rzutu">
+                <option value="@{krzepa}">Krz</option>
+                <option value="@{gibkosc}" selected>Gib</option>
+                <option value="@{spryt}">Spr</option>
+                <option value="@{rezon}">Rez</option>
+                <option value="@{animusz}">Ani</option>
+              </select>
+              <div class="sheet-dots sheet-dots-6">
+                <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_bgl1_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl1_poz" value="1" title="Poziom 1" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl1_poz" value="2" title="Poziom 2" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl1_poz" value="3" title="Poziom 3" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl1_poz" value="4" title="Poziom 4" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl1_poz" value="5" title="Poziom 5" /><span></span>
+                <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_bgl1_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+              </div>
+            </div>
+            <div class="sheet-knack-row">
+              <button type="action" name="act_rollbgl2" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Technika) z limitem eksplodujących kości">k10</button>
+              <input type="text" class="sheet-knack-name" name="attr_bgl2_nazwa" placeholder="Technika 2" />
+              <select class="sheet-trait-select" name="attr_bgl2_cecha" title="Cecha do rzutu">
+                <option value="@{krzepa}">Krz</option>
+                <option value="@{gibkosc}" selected>Gib</option>
+                <option value="@{spryt}">Spr</option>
+                <option value="@{rezon}">Rez</option>
+                <option value="@{animusz}">Ani</option>
+              </select>
+              <div class="sheet-dots sheet-dots-6">
+                <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_bgl2_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl2_poz" value="1" title="Poziom 1" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl2_poz" value="2" title="Poziom 2" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl2_poz" value="3" title="Poziom 3" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl2_poz" value="4" title="Poziom 4" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl2_poz" value="5" title="Poziom 5" /><span></span>
+                <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_bgl2_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+              </div>
+            </div>
+            <div class="sheet-knack-row">
+              <button type="action" name="act_rollbgl3" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Technika) z limitem eksplodujących kości">k10</button>
+              <input type="text" class="sheet-knack-name" name="attr_bgl3_nazwa" placeholder="Technika 3" />
+              <select class="sheet-trait-select" name="attr_bgl3_cecha" title="Cecha do rzutu">
+                <option value="@{krzepa}">Krz</option>
+                <option value="@{gibkosc}" selected>Gib</option>
+                <option value="@{spryt}">Spr</option>
+                <option value="@{rezon}">Rez</option>
+                <option value="@{animusz}">Ani</option>
+              </select>
+              <div class="sheet-dots sheet-dots-6">
+                <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_bgl3_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl3_poz" value="1" title="Poziom 1" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl3_poz" value="2" title="Poziom 2" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl3_poz" value="3" title="Poziom 3" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl3_poz" value="4" title="Poziom 4" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl3_poz" value="5" title="Poziom 5" /><span></span>
+                <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_bgl3_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+              </div>
+            </div>
+            <div class="sheet-knack-row">
+              <button type="action" name="act_rollbgl4" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Technika) z limitem eksplodujących kości">k10</button>
+              <input type="text" class="sheet-knack-name" name="attr_bgl4_nazwa" placeholder="Technika 4" />
+              <select class="sheet-trait-select" name="attr_bgl4_cecha" title="Cecha do rzutu">
+                <option value="@{krzepa}">Krz</option>
+                <option value="@{gibkosc}" selected>Gib</option>
+                <option value="@{spryt}">Spr</option>
+                <option value="@{rezon}">Rez</option>
+                <option value="@{animusz}">Ani</option>
+              </select>
+              <div class="sheet-dots sheet-dots-6">
+                <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_bgl4_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl4_poz" value="1" title="Poziom 1" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl4_poz" value="2" title="Poziom 2" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl4_poz" value="3" title="Poziom 3" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl4_poz" value="4" title="Poziom 4" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl4_poz" value="5" title="Poziom 5" /><span></span>
+                <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_bgl4_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+              </div>
+            </div>
+            <div class="sheet-knack-row">
+              <button type="action" name="act_rollbgl5" class="sheet-roll-btn sheet-roll-sm" title="Rzut (Cecha + Technika) z limitem eksplodujących kości">k10</button>
+              <input type="text" class="sheet-knack-name" name="attr_bgl5_nazwa" placeholder="Technika 5" />
+              <select class="sheet-trait-select" name="attr_bgl5_cecha" title="Cecha do rzutu">
+                <option value="@{krzepa}">Krz</option>
+                <option value="@{gibkosc}" selected>Gib</option>
+                <option value="@{spryt}">Spr</option>
+                <option value="@{rezon}">Rez</option>
+                <option value="@{animusz}">Ani</option>
+              </select>
+              <div class="sheet-dots sheet-dots-6">
+                <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_bgl5_poz" value="0" checked title="Poziom 0 (wyzeruj)" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl5_poz" value="1" title="Poziom 1" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl5_poz" value="2" title="Poziom 2" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl5_poz" value="3" title="Poziom 3" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl5_poz" value="4" title="Poziom 4" /><span></span>
+                <input type="radio" class="sheet-dot" name="attr_bgl5_poz" value="5" title="Poziom 5" /><span></span>
+                <input type="radio" class="sheet-dot sheet-dot-bonus" name="attr_bgl5_poz" value="6" title="Poziom 6 (Premia)" /><span></span>
+              </div>
+            </div>
+          </div>
+          <div class="sheet-mastery-row">
+            <span>Mistrzostwo</span>
+            <div class="sheet-dots sheet-dots-3">
+              <input type="radio" class="sheet-dot sheet-dot-zero" name="attr_szkola_mistrzostwo" value="0" checked title="0" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola_mistrzostwo" value="1" title="1 – Uczeń" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola_mistrzostwo" value="2" title="2 – Czeladnik" /><span></span>
+              <input type="radio" class="sheet-dot" name="attr_szkola_mistrzostwo" value="3" title="3 – Mistrz" /><span></span>
+            </div>
+          </div>
+          <div class="sheet-spec-title">Zdolności Specjalne</div>
+          <textarea class="sheet-spec-area" name="attr_szkola_zdolnosci" placeholder="Zdolności Ucznia, Czeladnika, Mistrza..."></textarea>
+        </div>
+      </fieldset>
+    </div>
+  </div>
+
+  <!-- ZAKŁADKA 4: NOTATKI, HISTORIA I EKWIPUNEK -->
+  <div class="sheet-tab-panel sheet-tab-notatki">
+    <div class="sheet-grid-notes">
+      <div class="sheet-box"><div class="sheet-box-title">Historia i Wygląd</div><textarea class="sheet-notes-area" name="attr_notatki_historia" placeholder="Pochodzenie, wygląd, znaki szczególne, motywacje bohatera..."></textarea></div>
+      <div class="sheet-box"><div class="sheet-box-title">Dodatkowy Ekwipunek</div><textarea class="sheet-notes-area" name="attr_notatki_ekwipunek" placeholder="Bagaż na okręcie, wierzchowiec, zapasy, kosztowności..."></textarea></div>
+      <div class="sheet-box"><div class="sheet-box-title">Notatki z Sesji</div><textarea class="sheet-notes-area" name="attr_notatki_sesja" placeholder="Wątki, tajemnice, długi, wrogowie, zapiski z kampanii..."></textarea></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======================================================================
+     ROLL TEMPLATE (SZABLON RZUTU NA CZACIE ROLL20 - v6 JUMPGATE SAFE)
+     ====================================================================== -->
+<rolltemplate class="sheet-rolltemplate-siodmemorze">
+  <div class="sheet-rt-card" style="background-color:#f7f1e3; border:3px double #6b1d1d; border-radius:5px; overflow:hidden; color:#1f1a14; font-family:Georgia,serif; margin:4px 0; line-height:1.5;">
+    <div class="sheet-rt-header" style="background-color:#6b1d1d; color:#fdf8ec; padding:8px 10px; border-bottom:2px solid #c59b43; text-align:center;">
+      <div class="sheet-rt-brand" style="font-size:9px; letter-spacing:2px; text-transform:uppercase; color:#e8cc86; margin-bottom:2px; line-height:1.2;">7th Sea &bull; Theah</div>
+      <div class="sheet-rt-title" style="font-size:13px; font-weight:bold; text-transform:uppercase; letter-spacing:0.6px; line-height:1.3; color:#fffaf0;">{{title}}</div>
+      {{#name}}<div class="sheet-rt-char" style="font-size:11px; color:#f3dfad; font-style:italic; margin-top:2px; line-height:1.2;">{{name}}</div>{{/name}}
+    </div>
+    <div class="sheet-rt-body" style="padding:6px 10px 8px 10px; background-color:#f7f1e3;">
+      <table style="width:100%; border-collapse:collapse; margin:0; padding:0; background-color:transparent;">
+        {{#pool}}
+        <tr>
+          <td style="padding:5px 2px; border-bottom:1px dotted #c4b28f; color:#5c4932; font-weight:bold; font-size:11px; text-transform:uppercase; text-align:left; vertical-align:middle; line-height:1.7;">Pula kości</td>
+          <td style="padding:5px 2px; border-bottom:1px dotted #c4b28f; color:#4a3519; font-weight:bold; font-size:12px; text-align:right; vertical-align:middle; line-height:1.7;"><span class="sheet-rt-val sheet-rt-pool">{{pool}}</span></td>
+        </tr>
+        {{/pool}}
+        {{#cpool}}
+        <tr>
+          <td style="padding:5px 2px; border-bottom:1px dotted #c4b28f; color:#5c4932; font-weight:bold; font-size:11px; text-transform:uppercase; text-align:left; vertical-align:middle; line-height:1.7;">Pula kości</td>
+          <td style="padding:5px 2px; border-bottom:1px dotted #c4b28f; color:#4a3519; font-weight:bold; font-size:12px; text-align:right; vertical-align:middle; line-height:1.7;"><span class="sheet-rt-val sheet-rt-pool">{{computed::cpool}}</span></td>
+        </tr>
+        {{/cpool}}
+        {{#pt}}
+        <tr>
+          <td style="padding:5px 2px; border-bottom:1px dotted #c4b28f; color:#5c4932; font-weight:bold; font-size:11px; text-transform:uppercase; text-align:left; vertical-align:middle; line-height:1.7;">Próg (PT)</td>
+          <td style="padding:5px 2px; border-bottom:1px dotted #c4b28f; color:#1f1a14; font-weight:bold; font-size:12px; text-align:right; vertical-align:middle; line-height:1.7;"><span class="sheet-rt-val">{{pt}}</span></td>
+        </tr>
+        {{/pt}}
+        {{#kept}}
+        <tr>
+          <td style="padding:5px 2px; border-bottom:1px dotted #c4b28f; color:#5c4932; font-weight:bold; font-size:11px; text-transform:uppercase; text-align:left; vertical-align:middle; line-height:1.7;">Zachowane</td>
+          <td style="padding:5px 2px; border-bottom:1px dotted #c4b28f; color:#6b1d1d; font-weight:bold; font-size:12px; text-align:right; vertical-align:middle; line-height:1.7;"><span class="sheet-rt-val sheet-rt-kept">{{computed::kept}}</span></td>
+        </tr>
+        {{/kept}}
+        {{#dropped}}
+        <tr>
+          <td style="padding:5px 2px; border-bottom:1px dotted #c4b28f; color:#5c4932; font-weight:bold; font-size:11px; text-transform:uppercase; text-align:left; vertical-align:middle; line-height:1.7;">Odrzucone</td>
+          <td style="padding:5px 2px; border-bottom:1px dotted #c4b28f; color:#7d6d56; font-weight:normal; font-size:11px; text-align:right; vertical-align:middle; line-height:1.7;"><span class="sheet-rt-val sheet-rt-dropped">{{computed::dropped}}</span></td>
+        </tr>
+        {{/dropped}}
+      </table>
+      <div class="sheet-rt-result-box" style="background-color:#efe1c4; border:1px solid #b58622; border-radius:4px; padding:7px 10px; margin-top:8px;">
+        <table style="width:100%; border-collapse:collapse; margin:0; padding:0; background-color:transparent;">
+          <tr>
+            <td style="padding:0; text-align:left; vertical-align:middle; font-size:13px; font-weight:bold; text-transform:uppercase; letter-spacing:1px; color:#4a1515;">Wynik</td>
+            <td style="padding:0; text-align:right; vertical-align:middle; font-size:18px; font-weight:bold; color:#6b1d1d;">{{#result}}<span class="sheet-rt-res-num">{{result}}</span>{{/result}}{{#cresult}}<span class="sheet-rt-res-num">{{computed::cresult}}</span>{{/cresult}}</td>
+          </tr>
+        </table>
+      </div>
+    </div>
+    {{#rule}}
+    <div class="sheet-rt-footer" style="background-color:#e9dcbe; border-top:1px solid #c4b28f; padding:6px 8px; font-size:11px; font-style:italic; text-align:center; color:#5c4932; line-height:1.35;">{{rule}}</div>
+    {{/rule}}
+  </div>
+</rolltemplate>
+
+<!-- ======================================================================
+     SHEET WORKERS (ZAKŁADKI, ŚREDNIA REPUTACJI, RANY, RZUTY Z LIMITEM EKSPLOZJI)
+     ====================================================================== -->
+<script type="text/worker">
+  // 1. Przełączanie zakładek
+  const tabs = ["glowna", "umiejetnosci", "reputacja", "notatki"];
+  tabs.forEach(function(tab) {
+    on("clicked:" + tab, function() {
+      setAttrs({ sheettab: tab });
+    });
+  });
+
+  // 2. Reguły Eksplodujących Kości wg tabeli z karty PDF
+  function getExplodingConfig(level) {
+    const lvl = parseInt(level, 10) || 0;
+    if (lvl <= 0) return { maxExpl: 0, zasada: "Bgł. 0: PT+5 • Brak Eksplo. Kości" };
+    if (lvl === 1) return { maxExpl: 0, zasada: "Bgł. 1: Brak Eksplodujących Kości" };
+    if (lvl === 2) return { maxExpl: 1, zasada: "Bgł. 2: Maks. 1 Eksplodująca Kość (10* = limit)" };
+    if (lvl === 3) return { maxExpl: 2, zasada: "Bgł. 3: Maks. 2 Eksplodujące Kości (10* = limit)" };
+    if (lvl === 4) return { maxExpl: 4, zasada: "Bgł. 4: Maks. 4 Eksplodujące Kości (10* = limit)" };
+    return { maxExpl: 999, zasada: "Bgł. 5+: Dowolna liczba Eksplo. Kości" };
+  }
+
+  function safeTemplateText(str) {
+    return String(str || "").replace(/[{}]/g, "").trim();
+  }
+
+  function resolveTraitKey(val) {
+    const clean = String(val || "gibkosc").replace(/[@{}]/g, "").trim().toLowerCase();
+    if (["krzepa", "gibkosc", "spryt", "rezon", "animusz"].indexOf(clean) !== -1) {
+      return clean;
+    }
+    return "gibkosc";
+  }
+
+  // Parser tablicy kości z Roll20 dla d10!! (obsługuje format skumulowany i surowy)
+  function parseCompoundedDice(rawDice, expectedCount, allowExplode) {
+    if (!Array.isArray(rawDice) || rawDice.length === 0) return [];
+    if (!allowExplode || rawDice.length <= expectedCount) {
+      return rawDice.map(Number);
+    }
+    const grouped = [];
+    let current = 0;
+    for (let i = 0; i < rawDice.length; i++) {
+      const val = Number(rawDice[i]);
+      current += val;
+      if (val < 10) {
+        grouped.push(current);
+        current = 0;
+      }
+    }
+    if (current > 0) grouped.push(current);
+    return grouped;
+  }
+
+  // Uniwersalny rzut 7th Sea (Roll & Keep z twardym limitem eksplodujących dziesiątek)
+  function roll7thSeaKnack(charName, groupName, knackName, traitVal, knackLvl) {
+    const baseK = Math.max(1, parseInt(traitVal, 10) || 2);
+    const lvl = Math.max(0, parseInt(knackLvl, 10) || 0);
+    const baseR = baseK + lvl;
+    const cfg = getExplodingConfig(lvl);
+    const allowExplode = cfg.maxExpl > 0;
+    const dieExpr = allowExplode ? "d10!!" : "d10";
+
+    const cleanGroup = safeTemplateText(groupName);
+    const cleanKnack = safeTemplateText(knackName) || "Biegłość";
+    const title = cleanGroup ? (cleanGroup + ": " + cleanKnack) : cleanKnack;
+
+    const rollStr =
+      "&{template:siodmemorze}" +
+      " {{name=" + safeTemplateText(charName) + "}}" +
+      " {{title=" + title + "}}" +
+      " {{rule=" + cfg.zasada + "}}" +
+      " {{r=[[" + baseR + "+?{Dodatkowe rzucane (R)|0}]]}}" +
+      " {{k=[[" + baseK + "+?{Dodatkowe zachowane (K)|0}]]}}" +
+      " {{raw=[[ (" + baseR + "+?{Dodatkowe rzucane (R)|0})" + dieExpr + " ]]}}" +
+      " {{cpool=[[0]]}}" +
+      " {{kept=[[0]]}}" +
+      " {{dropped=[[0]]}}" +
+      " {{cresult=[[0]]}}";
+
+    startRoll(rollStr, function(results) {
+      const totalR = Math.max(1, parseInt(results.results.r.result, 10) || baseR);
+      const totalK = Math.max(1, parseInt(results.results.k.result, 10) || baseK);
+      const rawDice = (results.results.raw && results.results.raw.dice) ? results.results.raw.dice : [];
+
+      const compounded = parseCompoundedDice(rawDice, totalR, allowExplode);
+
+      let explosionsUsed = 0;
+      const diceObjs = compounded.map(function(val) {
+        if (allowExplode && val > 10) {
+          if (explosionsUsed < cfg.maxExpl) {
+            explosionsUsed++;
+            return { val: val, exploded: true, capped: false };
+          } else {
+            return { val: 10, exploded: false, capped: true };
+          }
+        }
+        return { val: val, exploded: false, capped: false };
+      });
+
+      diceObjs.sort(function(a, b) { return b.val - a.val; });
+      const keepN = Math.min(totalK, diceObjs.length);
+      const keptArr = diceObjs.slice(0, keepN);
+      const dropArr = diceObjs.slice(keepN);
+
+      const finalSum = keptArr.reduce(function(acc, d) { return acc + d.val; }, 0);
+
+      function fmtDie(d) {
+        if (d.exploded) return d.val + "!";
+        if (d.capped) return "10*";
+        return String(d.val);
+      }
+
+      const keptText = keptArr.length ? keptArr.map(fmtDie).join(" • ") : "—";
+      const dropText = dropArr.length ? dropArr.map(fmtDie).join(", ") : "—";
+
+      finishRoll(results.rollId, {
+        cpool: totalR + "k" + totalK,
+        kept: keptText,
+        dropped: dropText,
+        cresult: finalSum
+      });
+    });
+  }
+
+  // 3. Obsługa rzutów dla Czarnoksięstwa i Szkoły 1 (Zakładka 1)
+  [
+    { prefix: "czarn", actPrefix: "rollczarn" },
+    { prefix: "szkola1", actPrefix: "rollszkola" }
+  ].forEach(function(cfg) {
+    for (let i = 1; i <= 5; i++) {
+      (function(idx) {
+        on("clicked:" + cfg.actPrefix + idx, function() {
+          const groupAttr = cfg.prefix + "_nazwa";
+          const nameAttr  = cfg.prefix + "_bgl" + idx + "_nazwa";
+          const traitAttr = cfg.prefix + "_bgl" + idx + "_cecha";
+          const pozAttr   = cfg.prefix + "_bgl" + idx + "_poz";
+          getAttrs(
+            ["character_name", "krzepa", "gibkosc", "spryt", "rezon", "animusz", groupAttr, nameAttr, traitAttr, pozAttr],
+            function(v) {
+              const tKey = resolveTraitKey(v[traitAttr]);
+              roll7thSeaKnack(v.character_name, v[groupAttr], v[nameAttr], v[tKey], v[pozAttr]);
+            }
+          );
+        });
+      })(i);
+    }
+  });
+
+  // 4. Obsługa rzutów dla powtarzalnych Umiejętności (1..7) i Szkół (1..5)
+  function getRepeatingRowPrefix(section, idx, eventInfo, callback) {
+    const suffixRe = new RegExp("_rollbgl" + idx + "$", "i");
+    if (eventInfo.sourceAttribute) {
+      callback(eventInfo.sourceAttribute.replace(suffixRe, ""));
+      return;
+    }
+    const rawTrig = (eventInfo.triggerName || "").replace(/^clicked:/i, "").replace(suffixRe, "");
+    const wantedId = rawTrig.replace(new RegExp("^repeating_" + section + "_", "i"), "").toLowerCase();
+    getSectionIDs("repeating_" + section, function(idArray) {
+      const matched = (idArray || []).find(function(id) { return id.toLowerCase() === wantedId; });
+      callback("repeating_" + section + "_" + (matched || wantedId));
+    });
+  }
+
+  function bindRepeatingRolls(section, titleField, maxIdx) {
+    for (let i = 1; i <= maxIdx; i++) {
+      (function(idx) {
+        on("clicked:repeating_" + section + ":rollbgl" + idx, function(eventInfo) {
+          getRepeatingRowPrefix(section, idx, eventInfo, function(rowPrefix) {
+            const groupAttr = rowPrefix + "_" + titleField;
+            const nameAttr  = rowPrefix + "_bgl" + idx + "_nazwa";
+            const traitAttr = rowPrefix + "_bgl" + idx + "_cecha";
+            const pozAttr   = rowPrefix + "_bgl" + idx + "_poz";
+            getAttrs(
+              ["character_name", "krzepa", "gibkosc", "spryt", "rezon", "animusz", groupAttr, nameAttr, traitAttr, pozAttr],
+              function(v) {
+                const tKey = resolveTraitKey(v[traitAttr]);
+                roll7thSeaKnack(v.character_name, v[groupAttr], v[nameAttr], v[tKey], v[pozAttr]);
+              }
+            );
+          });
+        });
+      })(i);
+    }
+  }
+
+  bindRepeatingRolls("umiejetnosci", "umiejetnosc_nazwa", 7);
+  bindRepeatingRolls("szkoly", "szkola_nazwa", 5);
+
+  // 5. Automatyczne przeliczanie Średniej Reputacji dla każdego kraju
+  const nations = [
+    "avalon", "castille", "eisen", "polksiezyc", "montaigne",
+    "rzeczpospolita", "ussuria", "vendel", "vesten", "vodacce"
+  ];
+  nations.forEach(function(n) {
+    const socAttr = "rep_" + n + "_soc";
+    const wojAttr = "rep_" + n + "_woj";
+    const srAttr  = "rep_" + n + "_sr";
+    on("change:" + socAttr + " change:" + wojAttr, function() {
+      getAttrs([socAttr, wojAttr], function(v) {
+        const soc = parseFloat(v[socAttr]) || 0;
+        const woj = parseFloat(v[wojAttr]) || 0;
+        const avg = (soc + woj) / 2;
+        const formatted = Number.isInteger(avg) ? String(avg) : avg.toFixed(1);
+        const update = {};
+        update[srAttr] = formatted;
+        setAttrs(update);
+      });
+    });
+  });
+
+  // 6. Automatyczna aktualizacja progów Okaleczony / Nieprzytomny przy zmianie Rezonu
+  on("change:rezon", function(eventInfo) {
+    const rezon = parseInt(eventInfo.newValue, 10) || 2;
+    setAttrs({
+      okaleczony: rezon,
+      nieprzytomny: rezon * 2
+    });
+  });
+</script>
