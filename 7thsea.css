@@ -1087,3 +1087,65 @@ button[type="roll"].sheet-wound-btn {
   color: #3a2d1d;
   border-radius: 3px;
 }
+/* ---------- 3. PASEK PUNKTÓW DRAMY (0-10) ---------- */
+.sheet-drama-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: rgba(154, 123, 62, 0.14);
+  border: 1px solid #9a7b3e;
+  border-radius: 4px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+}
+
+.sheet-drama-label {
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: #4a1515;
+}
+
+.sheet-drama-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.sheet-dots-drama input.sheet-dot + span {
+  margin-right: 4px;
+}
+
+.sheet-dots input.sheet-dot-drama + span {
+  border-radius: 2px;
+  border: 1.5px solid #5c3d0e;
+  background: #c59b43;
+  transform: rotate(45deg);
+}
+
+.sheet-dots input.sheet-dot:checked ~ input.sheet-dot-drama + span {
+  background: #fffdf8;
+}
+
+button[type="action"].sheet-drama-btn {
+  background: #8a6216;
+  border-color: #5c3d0e;
+  color: #fffaf0;
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+button[type="action"].sheet-drama-btn:hover {
+  background: #a8781d;
+}
+
+button[type="action"].sheet-drama-btn-alt {
+  background: #5c4932;
+  border-color: #3a2d1d;
+}
+
+button[type="action"].sheet-drama-btn-alt:hover {
+  background: #735c40;
+}
